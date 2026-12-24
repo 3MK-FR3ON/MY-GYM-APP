@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>وحش الجيم</title>
+<meta name="claude:search" content="برنامج تمارين بالعربي للجيم والبيت. تسجيل أوزان وعدات، جداول عضل وقوة، مياه، تقدير سعرات من صورة، مدرب ذكي ومنافسة أسبوعية.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--b:#f4f5f7;--c:#fff;--t:#17191e;--m:#646a75;--a:#0b63d6;--l:#dde0e6;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--b:#111318;--c:#1b1e26;--t:#eef0f4;--m:#9aa1ad;--a:#5b9dff;--l:#2e323d;color-scheme:dark}}
+:root[data-theme=dark]{--b:#111318;--c:#1b1e26;--t:#eef0f4;--m:#9aa1ad;--a:#5b9dff;--l:#2e323d;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--t);font:16px system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:12px}nav{display:flex;gap:6px;overflow-x:auto}
+button,input,select,textarea{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:10px;padding:9px;max-width:100%}
+button{cursor:pointer;white-space:nowrap}button.on{background:var(--a);border-color:var(--a);color:var(--c)}
+.k{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:12px;margin:10px 0}
+input[type=number]{width:30%}textarea{width:100%}a{color:var(--a)}small{color:var(--m)}p{white-space:pre-wrap}
+</style></head><body><main>
+<h2>وحش الجيم 💪</h2><nav id="nav"></nav><small id="st">بيحمّل بياناتك…</small><div id="v"></div></main>
+<script>
+const E={
+"جيم":[["بنش برس","صدر","Barbell Bench Press"],["ضغط مائل دمبل","صدر علوي","Incline Dumbbell Press"],["سكوات بالبار","رجل","Barbell Back Squat"],["ديدليفت","ظهر ورجل","Deadlift"],["رفعة رومانية","خلفية","Romanian Deadlift"],["مكبس رجل","رجل","Leg Press"],["سحب أمامي","ظهر","Lat Pulldown"],["تجديف بالبار","ظهر","Barbell Row"],["ضغط كتف دمبل","كتف","Dumbbell Shoulder Press"],["رفرفة جانبي","كتف","Lateral Raise"],["باي بالبار","باي","Barbell Curl"],["تراي كابل","تراي","Triceps Pushdown"]],
+"بيت":[["ضغط","صدر وتراي","Push Up"],["سكوات وزن الجسم","رجل","Bodyweight Squat"],["طعنات","رجل","Lunges"],["جسر المؤخرة","خلفية","Glute Bridge"],["عقلة","ظهر وباي","Pull Up"],["متوازي على كرسي ثابت","تراي","Bench Dips"],["بايك بوش أب","كتف","Pike Push Up"],["بلانك (بالثواني)","بطن","Plank"],["كرانش","بطن","Crunch"],["تسلق الجبل","لياقة","Mountain Climbers"]]};
+const P={"بناء عضل":"٣-٤ مجموعات × ٨-١٢ عدة، راحة ٦٠-٩٠ ثانية.\n\nيوم ١ (دفع): بنش، مائل، كتف، رفرفة، تراي\nيوم ٢ (سحب): سحب أمامي، تجديف، باي\nيوم ٣: راحة\nيوم ٤ (رجل): سكوات، رفعة رومانية، مكبس\nيوم ٥: علوي خفيف\nيوم ٦-٧: راحة","قوة (أعصاب)":"٤-٥ مجموعات × ٣-٦ عدات، راحة ٣ دقايق. ٣ أيام في الأسبوع.\n\nيوم أ: سكوات، بنش، تجديف\nيوم ب: ديدليفت، ضغط كتف، سحب أمامي\n\nابدأ خفيف واتعلم الأداء الأول، وخلي حد يأمّنك.","بيت":"٣ أيام، ٣-٤ مجموعات لحد قبل التعب التام بعدتين.\n\nضغط، سكوات، طعنات، جسر، بايك بوش أب، بلانك.\nكل أسبوع زوّد عدة أو مجموعة."};
+const A={
+"بنش برس":"20,62 32,66 36,78 36,62 68,68 84,64 88,90|20,62 32,66 33,52 34,36 68,68 84,64 88,90",
+"ضغط مائل دمبل":"26,40 34,50 34,68 40,50 62,72 82,68 86,90|26,40 34,50 36,34 40,18 62,72 82,68 86,90",
+"سكوات بالبار":"60,14 58,26 52,36 60,28 58,54 60,72 60,90|68,36 62,46 56,56 64,48 46,68 68,68 60,90",
+"ديدليفت":"78,44 70,48 70,62 70,76 46,58 66,66 60,90|60,14 58,26 58,42 60,56 58,54 60,72 60,90",
+"رفعة رومانية":"60,14 58,26 58,42 60,56 58,54 60,72 60,90|82,44 72,46 70,60 68,74 44,50 58,70 60,90",
+"مكبس رجل":"20,50 28,60 34,74 46,76 46,78 54,56 74,58|20,50 28,60 34,74 46,76 46,78 66,62 86,46",
+"سحب أمامي":"58,32 56,44 60,28 66,12 56,70 76,70 76,90|54,32 52,44 46,60 60,46 56,70 76,70 76,90",
+"تجديف بالبار":"80,40 72,46 72,60 72,74 46,52 60,68 56,90|80,40 72,46 56,44 64,58 46,52 60,68 56,90",
+"ضغط كتف دمبل":"60,18 60,30 70,42 68,28 60,58 60,74 60,90|60,18 60,30 64,16 62,4 60,58 60,74 60,90",
+"رفرفة جانبي":"60,14 60,27 66,41 68,55 60,54 66,72 68,90|60,14 60,27 76,29 92,30 60,54 66,72 68,90",
+"باي بالبار":"60,14 60,26 60,42 66,56 60,54 60,72 60,90|60,14 60,26 60,42 70,30 60,54 60,72 60,90",
+"تراي كابل":"62,16 60,28 60,44 72,36 58,56 60,74 60,90|62,16 60,28 60,44 66,58 58,56 60,74 60,90",
+"ضغط":"92,56 82,62 84,76 84,90 52,72 36,80 20,90|92,76 82,80 68,76 84,90 52,84 36,87 20,90",
+"سكوات وزن الجسم":"60,14 58,26 66,38 76,36 58,54 60,72 60,90|68,36 62,46 76,52 90,48 46,68 68,68 60,90",
+"طعنات":"60,14 60,26 60,42 60,54 60,54 68,72 74,90 52,72 46,90|60,28 60,40 60,56 60,68 60,68 80,68 80,90 52,88 32,90",
+"جسر المؤخرة":"18,84 30,86 44,88 56,88 60,86 74,66 80,90|18,84 30,86 44,88 56,88 58,66 76,62 80,90",
+"عقلة":"60,40 58,50 60,30 62,10 58,74 68,86 56,94|60,12 56,24 46,30 62,10 56,50 68,62 56,74",
+"متوازي على كرسي ثابت":"48,28 46,40 42,54 40,68 52,66 74,66 86,90|48,46 46,58 30,58 40,68 52,82 74,70 86,90",
+"بايك بوش أب":"78,66 72,58 80,74 84,90 52,36 36,64 24,90|92,82 80,74 68,72 84,90 54,48 38,70 24,90",
+"بلانك (بالثواني)":"92,64 82,70 82,88 96,90 52,78 36,84 20,90|92,65 82,71 82,88 96,90 52,79 36,84 20,90",
+"كرانش":"20,84 30,86 26,74 24,82 60,88 74,66 84,90|36,62 42,70 38,58 36,68 60,88 74,66 84,90",
+"تسلق الجبل":"92,52 82,60 82,76 82,90 54,66 68,76 56,88 36,78 20,90|92,52 82,60 82,76 82,90 54,66 38,78 20,90 68,76 56,88"};
+function fig(n){const [a,b]=A[n].split("|").map(p=>p.split(" "));
+ const an=(t,x,y)=>`<animate attributeName="${t}" values="${x};${y};${x}" dur="${n.startsWith("بلانك")?4:2.4}s" repeatCount="indefinite"/>`;
+ const line=(ix,w)=>`<polyline fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" points="${ix.map(i=>a[i])}">${an("points",ix.map(i=>a[i]),ix.map(i=>b[i]))}</polyline>`;
+ const dot=(i,r,c)=>{const [x,y]=a[i].split(","),[X,Y]=b[i].split(",");return `<circle r="${r}" cx="${x}" cy="${y}" fill="${c}">${an("cx",x,X)}${an("cy",y,Y)}</circle>`};
+ const d=h("div");d.innerHTML=`<svg viewBox="0 -4 120 102" width="100%" style="max-height:170px" role="img" aria-label="مانيكان"><path d="M4 94H116" stroke="var(--l)" stroke-width="2"/>${line([1,4],9)}${line([4,5,6],6)}${a[7]?line([4,7,8],5):""}${line([1,2,3],5)}${dot(0,7,"currentColor")}${/بار|دمبل|ديدليفت|رومانية|سكوات بالبار|رفرفة/.test(n)||n=="بنش برس"?dot(3,5,"var(--a)"):""}</svg>`;return d}
+function fig3(n){const [A0,B]=A[n].split("|").map(p=>p.split(" ").map(q=>q.split(",").map(Number)));
+ const c=h("canvas",{width:480,height:400});c.style.cssText="display:block;width:100%;max-height:240px;object-fit:contain;touch-action:pan-y";
+ const g=c.getContext("2d"),lat=n=="رفرفة جانبي";let ang=.6,px=null;
+ c.onpointerdown=e=>{px=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointerup=c.onpointercancel=()=>px=null;c.onpointermove=e=>{if(px!=null){ang+=(e.clientX-px)/70;px=e.clientX}};
+ function f(t){if(t&&!c.isConnected)return;requestAnimationFrame(f);const box=c.getBoundingClientRect();if(t&&(box.bottom<0||box.top>innerHeight))return;
+  const k=(1-Math.cos((t||0)/(n.startsWith("بلانك")?650:400)))/2,p=A0.map((q,i)=>[q[0]+(B[i][0]-q[0])*k,q[1]+(B[i][1]-q[1])*k]),cs=getComputedStyle(c),col=v=>cs.getPropertyValue(v);
+  const pr=(i,z,m)=>{const x=((m?2*p[1][0]-p[i][0]:p[i][0])-60)*4;return[240+x*Math.cos(ang)+z*Math.sin(ang),p[i][1]*4+(z*Math.cos(ang)-x*Math.sin(ang))*.2]};
+  const line=(q,w,s)=>{g.strokeStyle=col(s);g.lineWidth=w;g.lineCap=g.lineJoin="round";g.beginPath();q.forEach((v,i)=>g[i?"lineTo":"moveTo"](...v));g.stroke()};
+  const dot=(v,r,s)=>{g.fillStyle=col(s);g.beginPath();g.arc(...v,r,0,7);g.fill()};
+  g.clearRect(0,0,480,400);g.strokeStyle=col("--l");g.lineWidth=2;g.beginPath();g.ellipse(240,376,190,34,0,0,7);g.stroke();
+  const parts=[];for(const s of[-1,1]){const two=p[7]&&s<0,tone=s<0?"--m":"--a";
+   parts.push([s*34,()=>line([pr(4,s*24),pr(two?7:5,s*30),pr(two?8:6,s*30)],22,tone)]);
+   parts.push([s*55,()=>{const m=lat&&s<0,z=s*48;line([pr(1,z,m),pr(2,z,m),pr(3,z,m)],16,tone);dot(pr(3,z,m),11,"--t")}])}
+  parts.push([0,()=>{line([pr(1,0),pr(4,0)],44,"--a");line([pr(1,-48),pr(1,48)],20,"--a");line([pr(4,-24),pr(4,24)],22,"--a");dot(pr(0,0),30,"--m")}]);
+  parts.sort((x,y)=>(x[0]-y[0])*Math.cos(ang)).forEach(q=>q[1]());
+  if(/بار|ديدليفت|رومانية|بنش برس/.test(n)&&n!="سكوات وزن الجسم")line([pr(3,-110),pr(3,110)],7,"--t")}
+ f();return c}
+let S={log:[],water:{}},ref=null,busy=false,can=false,db=null,sm=null,uid=null,tab="التمارين",place="جيم";
+const $=i=>document.getElementById(i),day=(d=new Date())=>d.toLocaleDateString("en-CA");
+function h(t,p={},...k){const e=Object.assign(document.createElement(t),p);e.append(...k);return e}
+const card=(...k)=>h("div",{className:"k"},...k),btn=(t,f,c="")=>h("button",{textContent:t,onclick:f,className:c});
+async function save(){try{localStorage.setItem("gym",JSON.stringify(S))}catch{}
+ if(ref&&can)try{await ref.set(S);$("st").textContent="اتحفظ ✓"}catch{$("st").textContent="الحفظ أونلاين فشل، محفوظ على الجهاز بس"}}
+function draw(){const v=$("v");v.textContent="";$("nav").replaceChildren(...["التمارين","الجداول","المياه"].map(n=>btn(n,()=>{tab=n;draw()},n==tab?"on":"")));V[tab](v)}
+const V={
+"التمارين"(v){v.append(h("p",{},...Object.keys(E).map(n=>btn(n,()=>{place=n;draw()},n==place?"on":""))));
+ for(const [n,m,en] of E[place]){const w=h("input",{type:"number",placeholder:"كجم",min:0}),r=h("input",{type:"number",placeholder:place=="بيت"?"عدات/ثواني":"عدات",min:1}),
+  last=[...S.log].reverse().find(x=>x.n==n);
+  v.append(card(h("b",{textContent:n})," ",h("small",{textContent:m}),fig3(n),h("small",{textContent:"اسحب المانيكان يمين وشمال عشان تلفه"}),h("br"),h("a",{textContent:"▶ فيديو حقيقي على يوتيوب",target:"_blank",rel:"noopener",href:"https://www.youtube.com/results?search_query="+encodeURIComponent(en+" proper form")}),
+  h("p",{textContent:last?`آخر مرة (${last.d}): ${last.w} كجم × ${last.r}`:"لسه ما سجلتش"}),w," ",r," ",btn("سجّل",()=>{if(!(+r.value>0))return;S.log.push({d:day(),n,w:Math.max(0,+w.value||0),r:+r.value});S.log=S.log.slice(-1500);save();draw()})))}
+ if(S.log.length)v.append(btn("امسح آخر تسجيل",()=>{S.log.pop();save();draw()}))},
+"الجداول"(v){for(const k in P)v.append(card(h("b",{textContent:k}),h("p",{textContent:P[k]})))},
+"المياه"(v){const d=day(),n=S.water[d]||0;const set=x=>{S.water[d]=Math.max(0,x);save();draw()};v.append(card(h("h3",{textContent:`النهارده: ${n} كوباية`}),btn("+ كوباية",()=>set(n+1),"on")," ",btn("- كوباية",()=>set(n-1))))},
+"السعرات"(v){const f=h("input",{type:"file",accept:"image/*"}),t=h("textarea",{rows:2,placeholder:"اكتب الأكلة والكمية (يفضل بالجرام)"}),o=h("p");
+ v.append(card(f,t,btn("احسب تقريبًا",()=>ask(o,"قدّر سعرات وبروتين الأكلة دي باختصار بالمصري، كمدى تقريبي، واذكر افتراضاتك عن الكمية. "+t.value,f.files[0]),"on"),o,h("small",{textContent:"ده تقدير مش قياس دقيق."})))},
+"المدرب"(v){const box=h("div"),t=h("textarea",{rows:2,placeholder:"اكتب رسالتك…"});
+ const show=(m)=>{const p=h("p",{textContent:m.content});box.append(card(h("small",{textContent:m.role=="user"?"أنت":"المدرب"}),p));return p};
+ (S.chat||[]).forEach(show);
+ const send=btn("ابعت",async()=>{const q=t.value.trim();if(!q||busy)return;busy=true;t.value="";
+  const hist=[...(S.chat||[]),{role:"user",content:q}].slice(-11);if(hist[0].role!="user")hist.shift();
+  show(hist.at(-1));const o=show({role:"assistant",content:""});
+  const msgs=hist.map((m,i)=>i?m:{role:"user",content:"أنت مدرب لياقة. رد بالمصري باختصار وبأمان، ولو فيه ألم أو إصابة انصح بدكتور. آخر تسجيلاتي: "+JSON.stringify(S.log.slice(-30))+"\n\n"+m.content});
+  const r=await ask(o,msgs);busy=false;if(r){S.chat=[...hist,{role:"assistant",content:r}];save()}},"on");
+ v.append(box,t,send," ",btn("امسح الشات",()=>{S.chat=[];save();draw()}))},
+"المنافسة"(v){const box=h("div");if(!db||!uid){v.append(card("المنافسة محتاجة تكون داخل بحسابك."));return}
+ const n=h("input",{placeholder:"اسمك",maxLength:20,value:S.name||""});
+ v.append(card(n," ",btn("انشر نتيجتي",async()=>{if(!n.value.trim())return;S.name=n.value.trim();save();
+  const from=day(new Date(Date.now()-6*864e5)),L=S.log.filter(x=>x.d>=from);
+  try{await db.doc("board/"+uid).set({name:S.name,days:new Set(L.map(x=>x.d)).size,sets:L.length,kg:Math.round(L.reduce((a,x)=>a+x.w*x.r,0)),at:day()});load()}catch{box.textContent="النشر مش مسموح. صاحب البرنامج لازم يديك صلاحية المشاركة (Contributor)."}},"on"),h("br"),h("small",{textContent:"اسمك ونتيجة آخر ٧ أيام بيبانوا لكل اللي معاه البرنامج."})),box);
+ async function load(){try{const q=await db.collection("board").get(),from=day(new Date(Date.now()-6*864e5));
+  const a=q.docs.map(d=>d.data()).filter(x=>x.at>=from).sort((a,b)=>b.days-a.days||b.sets-a.sets);
+  box.replaceChildren(...a.map((x,i)=>card(`${i+1}. ${x.name}: ${x.days} أيام، ${x.sets} مجموعة، ${x.kg} كجم إجمالي (${x.at})`)));if(!a.length)box.textContent="لسه محدش نشر."}catch{box.textContent="مقدرتش أحمّل الترتيب."}}
+ load()}};
+async function ask(o,text,img){if(!sm){o.textContent="الذكاء الاصطناعي مش متاح هنا.";return}
+ o.textContent="بيفكر…";try{const opt={cache:false,onText:x=>o.textContent=x.text};
+ if(img){if(!(await sm.limits()).images){o.textContent="الصور مش متاحة، اكتب الأكلة بس.";return}opt.images=[img]}
+ return (await sm(text,opt)).text}catch(e){o.textContent=e.code=="rate_limited"?"وصلت للحد المجاني، جرّب بعدين.":"حصلت مشكلة، جرّب تاني."}}
+(async()=>{try{S=Object.assign(S,JSON.parse(localStorage.getItem("gym")))}catch{}draw();
+ let msg="محفوظ على الجهاز ده";
+ try{if(window.claude){sm=await claude.use("sample");db=await claude.use("db");const u=await claude.use("user");uid=u?await u.id():null}
+ if(db&&uid){ref=db.doc("data/users/"+uid);const s=await ref.get();if(s.exists)S=Object.assign({log:[],water:{}},JSON.parse(JSON.stringify(s.data())));can=true;msg="بياناتك متزامنة ✓"}}catch{msg="التزامن مش متاح دلوقتي"}
+ $("st").textContent=msg;draw()})();
+</script></body></html>
